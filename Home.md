@@ -9,10 +9,10 @@
 - [[Kubernetes]]
 
 ### Configuration
-First install the [score binary]([[CLI]]) for configuration
+First install the [score binary](CLI) for configuration
 
 ## Scoring
 
-[Database querying]([[Query]])
+[Database querying](Query)
 
 ## [[Debugging]]

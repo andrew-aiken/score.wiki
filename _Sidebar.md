@@ -2,6 +2,10 @@
 
 ---
 
+- Deployment
+  - [[Docker]]
+  - [[Systemd]]
+  - [[Kubernetes]]
 - [[CLI]]
-- [[Debugging]]
 - [[Query]]
+- [[Debugging]]
