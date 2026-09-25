@@ -2,6 +2,6 @@
 
 
 ## Deployment Methods
-- [[deploy/Docker]]
-- [[deploy/Systemd]]
-- [[deploy/Kubernetes]]
+- [[Docker]]
+- [[Systemd]]
+- [[Kubernetes]]
