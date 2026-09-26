@@ -1,4 +1,3 @@
-
 ## Install
 Download the binary from the latest release
 

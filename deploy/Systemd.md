@@ -168,7 +168,11 @@ rm /tmp/score.tar.gz
 ```bash
 nats context add score --select --description="Score Server NATS" --creds /home/nats/.local/share/nats/nsc/keys/creds/score/score/admin.creds --server nats://localhost:4222
 
-score server --nats-creds /home/nats/.local/share/nats/nsc/keys/creds/score/score/admin.creds nats init
+# Verify credentials are working
+nats account info
+
+export NATS_CREDS=/home/nats/.local/share/nats/nsc/keys/creds/score/score/admin.creds
+score server nats init
 ```
 
 Setup the authentication credentials
@@ -249,7 +253,9 @@ In this example its generating individual agent credential (team 0).
 If your deploying in a centralizezd method `--standalone` can be used that will work for all teams.
 
 ```bash
-score server --nats-creds /home/nats/.local/share/nats/nsc/keys/creds/score/score/server.creds nats auth --config /home/nats/config.json --count 0 > /home/nats/agent.creds
+export NATS_CREDS=/home/nats/.local/share/nats/nsc/keys/creds/score/score/admin.creds
+export SCORE_CONFIG=/home/nats/config.json
+score server nats auth --count 0 > /home/nats/agent.creds
 
 # Verify the credentials work
 score agent --nats-creds /home/nats/agent.creds --teams 0
@@ -284,4 +290,5 @@ systemctl enable agent
 systemctl start agent
 ```
 
-[^1]: This has only been tested on Ubuntu 26.04 LTS. Installation instructions are generally the same on other operating systems.
+<br>
+*This has only been tested on Ubuntu 26.04 LTS. Installation instructions are generally the same on other operating systems.
