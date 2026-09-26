@@ -7,9 +7,7 @@
 nats account info --creds ./nsc/creds/score/score/admin.creds
 
 # Add a reusable context to your local system
-nats context add score --description="Score Server NATS" --creds ./nsc/creds/score/score/admin.creds --server nats://localhost:4222
-# Switch to the new context
-nats context select score
+nats context add score --select --description="Score Server NATS" --creds ./nsc/creds/score/score/admin.creds --server nats://localhost:4222
 
 # List resources related to the scoring service
 nats stream ls
