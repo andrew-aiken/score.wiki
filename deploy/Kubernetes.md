@@ -1,4 +1,4 @@
-## Setup a Cluster
+## Create a Cluster
 
 Deploy your cluster however you like, in this guide we'll use minikube for its simplicity
 

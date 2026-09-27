@@ -1,4 +1,4 @@
-The docker build is the simplest way to get started
+The Docker deployment menthod is the simplest way to get started
 
 ```bash
 # Pull the code locally
