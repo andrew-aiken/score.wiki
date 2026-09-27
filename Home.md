@@ -1,4 +1,8 @@
-## Deploying
+This project is a distributed scoring system for defensive cyber security competitions.
+
+It runs scheduled checks against competition teams' infrastructure, streams results in real time, and displays live scoreboards to teams.
+
+## Deployment
 
 ### Methods
 
