@@ -6,7 +6,7 @@ Get the latest NATS [server release version](https://github.com/nats-io/nats-ser
 
 ```bash
 NATS_SERVER_VERSION=v2.15.0
-wget -O /tmp/nats-server.deb https://github.com/nats-io/nats-server/releases/download/${NATS_SERVER_VERSION}/nats-server-${NATS_SERVER_VERSION}-amd64.deb
+curl -o /tmp/nats-server.deb https://github.com/nats-io/nats-server/releases/download/${NATS_SERVER_VERSION}/nats-server-${NATS_SERVER_VERSION}-amd64.deb
 
 sudo apt install /tmp/nats-server.deb
 
@@ -17,7 +17,7 @@ rm /tmp/nats-server.deb
 
 ```bash
 NATS_CLI_VERSION=0.5.0
-wget -O /tmp/nats-cli.deb https://github.com/nats-io/natscli/releases/download/v${NATS_CLI_VERSION}/nats-${NATS_CLI_VERSION}-amd64.deb
+curl -o /tmp/nats-cli.deb https://github.com/nats-io/natscli/releases/download/v${NATS_CLI_VERSION}/nats-${NATS_CLI_VERSION}-amd64.deb
 
 sudo apt install /tmp/nats-cli.deb
 
@@ -32,6 +32,8 @@ sudo mv nsc /usr/local/bin/nsc
 ```
 
 ## Configuration
+
+The nats configuration & systemd service files can be [found here](https://github.com/andrew-aiken/score/tree/main/example/systemd)
 
 Create a dedicated user that will run the services
 
@@ -70,42 +72,13 @@ nsc add user --account score --name admin -K ${ACCOUNT_SIGNING_KEY}
 nsc add user --account score --name server -K ${ACCOUNT_SIGNING_KEY}
 ```
 
-Copy this template nats config into `/home/nats/nats-server.conf`
+Download the example nats configuration template
 
-```conf
-server_name: score
-port: 4222
-
-jetstream {
-    store_dir: /data/jetstream
-    max_memory_store: 268435456   # 256MB
-    max_file_store: 1073741824    # 1GB
-}
-
-websocket {
-    port: 8001
-    no_tls: true
-}
-
-debug: false
-trace: false
-logtime: true
-
-operator: /home/nats/.local/share/nats/nsc/stores/score/score.jwt
-system_account: SYS_ACCOUNT_ID
-
-resolver {
-    type: cache
-    dir: '/tmp/jwt'
-    ttl: "1h"
-    timeout: "1.9s"
-}
-
-resolver_preload: {
-    SYS_ACCOUNT_ID: SYS_JWT,
-    SCORE_ACCOUNT_ID: SCORE_JWT
-}
+```bash
+curl -o /home/nats/nats-server.conf https://raw.githubusercontent.com/andrew-aiken/score/refs/heads/main/example/systemd/nats-server.conf
 ```
+
+Populate the key files
 
 ```bash
 SYS_ID=$(nsc list keys --accounts --account SYS --json | jq -r '.[] | select(.signing == false).pub')
@@ -124,26 +97,13 @@ sed -i "s/SCORE_JWT/$SCORE_JWT/" /home/nats/nats-server.conf
 
 ## Setup the Systemd service
 
-Edit the file `/etc/systemd/system/nats.service` as root
+Download the example nats systemd service
 
-```service
-[Unit]
-Description=NATS Server
-After=network-online.target ntp.service
-
-[Service]
-PrivateTmp=true
-Type=simple
-ExecStart=/usr/local/bin/nats-server -c /home/nats/nats-server.conf
-ExecReload=/bin/kill -s HUP $MAINPID
-ExecStop=/bin/kill -s SIGINT $MAINPID
-User=nats
-Group=nats
-KillSignal=SIGUSR2
-
-[Install]
-WantedBy=multi-user.target
+```bash
+sudo curl -o /etc/systemd/system/nats.service https://raw.githubusercontent.com/andrew-aiken/score/refs/heads/main/example/systemd/nats.service
 ```
+
+Startup the service
 
 ```bash
 systemctl enable nats
@@ -158,7 +118,7 @@ systemctl status nats
 Install the binary, see how its installed in [[CLI]]
 
 ```bash
-wget -O /tmp/score.tar.gz https://github.com/andrew-aiken/score/releases/latest/download/score_$(uname)_$(uname -m).tar.gz
+curl -o /tmp/score.tar.gz https://github.com/andrew-aiken/score/releases/latest/download/score_$(uname)_$(uname -m).tar.gz
 
 tar -zxvf /tmp/score.tar.gz -C /usr/local/bin/ score
 
@@ -191,25 +151,10 @@ sed -i "s/ACCOUNT_PUBLIC_KEY/$ACCOUNT_PUBLIC_KEY/" /home/nats/config.json
 sed -i "s/ACCOUNT_SIGNING_SEED/$ACCOUNT_SIGNING_KEY/" /home/nats/config.json
 ```
 
-Edit the file `/etc/systemd/system/score.service`
+Download the example score server systemd service
 
-```service
-[Unit]
-Description=Score Server
-After=network-online.target ntp.service
-
-[Service]
-PrivateTmp=true
-Type=simple
-ExecStart=/usr/local/bin/score server --nats-creds /home/nats/.local/share/nats/nsc/keys/creds/score/score/server.creds start --config /home/nats/config.json --log-level info
-ExecReload=/bin/kill -s HUP $MAINPID
-ExecStop=/bin/kill -s SIGINT $MAINPID
-User=nats
-Group=nats
-KillSignal=SIGUSR2
-
-[Install]
-WantedBy=multi-user.target
+```bash
+sudo curl -o /etc/systemd/system/score.service https://raw.githubusercontent.com/andrew-aiken/score/refs/heads/main/example/systemd/score.service
 ```
 
 ```bash
@@ -262,27 +207,13 @@ score agent --nats-creds /home/nats/agent.creds --teams 0
 ```
 
 If the agent is running on a remote system copy the output to that server.
-You'll also need to specify the `--nats-address` since it default to localhost
+You'll also need to add `--nats-address nats://example:4222` to the example configuration.
 
-Edit the file `/etc/systemd/system/agent.service`
+<br>
+Download the example agent systemd service
 
-```service
-[Unit]
-Description=Scoring Agent
-After=network-online.target ntp.service
-
-[Service]
-PrivateTmp=true
-Type=simple
-ExecStart=/usr/local/bin/score agent --nats-creds /home/nats/agent.creds --teams 0 --log-level info
-ExecReload=/bin/kill -s HUP $MAINPID
-ExecStop=/bin/kill -s SIGINT $MAINPID
-User=nats
-Group=nats
-KillSignal=SIGUSR2
-
-[Install]
-WantedBy=multi-user.target
+```bash
+sudo curl -o /etc/systemd/system/agent.service https://raw.githubusercontent.com/andrew-aiken/score/refs/heads/main/example/systemd/agent.service
 ```
 
 ```bash
