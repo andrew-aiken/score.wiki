@@ -10,14 +10,14 @@ It runs scheduled checks against competition teams' infrastructure, streams resu
 - [[Systemd]]
 - [[Kubernetes]]
 
-The following ports need to be exposed for full functionallity
+The following ports need to be exposed for full functionality
 
 | Port | Description                                                           | Required |
 | ---- | --------------------------------------------------------------------- | -------- |
 | 80   | Exposes the scoring UI                                                | false    |
 | 443  | Exposes the scoring UI                                                | true     |
 | 4222 | Only necessary when running external agents                           | false    |
-| 8080 | NATS websocket, can be combined with 443 if hosted on seperate domain | false    |
+| 8080 | NATS websocket, can be combined with 443 if hosted on separate domain | false    |
 
 ### Configuration
 

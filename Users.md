@@ -15,7 +15,7 @@ There are only three types of teams
 
 1. **Admin**: admin user, view scores/checks & start/stop scoring cron
 2. **Observer**: user who can see overview of all teams check status
-3. **Competitior**: integer for the team, maps to agent team id
+3. **Competitor**: integer for the team, maps to agent team id
 
 ## List
 

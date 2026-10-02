@@ -1,6 +1,6 @@
 ## Import
 
-Reads json files from a directoy and loads them into NATS
+Reads json files from a directory and loads them into NATS
 
 ```bash
 score server checks import --directory ./checks

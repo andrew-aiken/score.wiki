@@ -93,7 +93,7 @@ Web UI is ClusterIP-only by default (`kubectl port-forward -n score svc/score-se
 This example continues to use minikube & Traefik but both can be switched out.
 
 Enable the [DNS ingress addon](https://minikube.sigs.k8s.io/docs/handbook/addons/ingress-dns).
-There are additional configruations for it that need to be setup to use its DNS server locally.
+There are additional configurations for it that need to be setup to use its DNS server locally.
 
 ```bash
 minikube addons enable ingress-dns
