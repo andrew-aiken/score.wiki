@@ -6,6 +6,7 @@
   - [[Docker]]
   - [[Systemd]]
   - [[Kubernetes]]
+- [[Architecture]]
 - [[CLI]]
 - [[Query]]
 - [[Debugging]]
