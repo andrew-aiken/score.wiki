@@ -17,8 +17,8 @@ architecture-beta
     user:R --> L:web
     web:R --> L:api
     web:T --> L:nats
-    api:B --> T:nats
-    agent:L --> R:nats
+    api:B <--> T:nats
+    agent:L <--> R:nats
     agent:R --> L:target
 ```
 
