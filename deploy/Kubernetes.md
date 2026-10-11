@@ -25,8 +25,8 @@ Can also be done locally with nsc, see the [[Systemd]] setup.
 ### Update the Templates
 
 ```sh
-cp example/kubernetes/score/values-nats-secrets.yaml.example \
-   example/kubernetes/score/values-nats-secrets.yaml
+cp examples/kubernetes/score/values-nats-secrets.yaml.example \
+   examples/kubernetes/score/values-nats-secrets.yaml
 ```
 
 Edit `values-nats-secrets.yaml` and paste in the `system_account` public key and the two `resolver_preload` entries.
@@ -59,10 +59,10 @@ Alternatively set `<name>.create=true` + `<name>.content=...` in values instead 
 ### Install
 
 ```sh
-helm dependency build example/kubernetes/score
+helm dependency build examples/kubernetes/score
 
-helm upgrade --install score example/kubernetes/score --namespace score \
-  -f example/kubernetes/score/values-nats-secrets.yaml
+helm upgrade --install score examples/kubernetes/score --namespace score \
+  -f examples/kubernetes/score/values-nats-secrets.yaml
 ```
 
 ### Initialize NATS
@@ -106,7 +106,7 @@ helm repo add traefik https://traefik.github.io/charts
 
 helm install traefik traefik/traefik \
   --namespace traefik --create-namespace \
-  -f example/kubernetes/traefik/values.yaml
+  -f examples/kubernetes/traefik/values.yaml
 ```
 
 Patch the score chart to enable ingresses.
@@ -116,13 +116,13 @@ If you want to stay K8s native I recommend using [cert-manager](https://cert-man
 The chart settings `natsWebsocketIngress.tls` and `server.ingress.tls` need to be enabled to use custom certificates.
 
 ```bash
-helm upgrade score example/kubernetes/score --namespace score \
-  -f example/kubernetes/score/values-nats-secrets.yaml \
+helm upgrade score examples/kubernetes/score --namespace score \
+  -f examples/kubernetes/score/values-nats-secrets.yaml \
   --set server.ingress.enabled=true --set server.ingress.host=score.example.test --set server.ingress.className=traefik \
   --set natsWebsocketIngress.enabled=true --set natsWebsocketIngress.host=nats.example.test --set natsWebsocketIngress.className=traefik
 ```
 
 Only necessary if you plan to have remote agents connecting to the cluster
 ```bash
-kubectl apply -f example/kubernetes/traefik/nats-tcp-ingress.yaml
+kubectl apply -f examples/kubernetes/traefik/nats-tcp-ingress.yaml
 ```

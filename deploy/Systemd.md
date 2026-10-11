@@ -75,7 +75,7 @@ nsc add user --account score --name server -K ${ACCOUNT_SIGNING_KEY}
 Download the example nats configuration template
 
 ```bash
-curl -o /home/nats/nats-server.conf https://raw.githubusercontent.com/andrew-aiken/score/refs/heads/main/example/systemd/nats-server.conf
+curl -o /home/nats/nats-server.conf https://raw.githubusercontent.com/andrew-aiken/score/refs/heads/main/examples/systemd/nats-server.conf
 ```
 
 Populate the key files
@@ -100,7 +100,7 @@ sed -i "s/SCORE_JWT/$SCORE_JWT/" /home/nats/nats-server.conf
 Download the example nats systemd service
 
 ```bash
-sudo curl -o /etc/systemd/system/nats.service https://raw.githubusercontent.com/andrew-aiken/score/refs/heads/main/example/systemd/nats.service
+sudo curl -o /etc/systemd/system/nats.service https://raw.githubusercontent.com/andrew-aiken/score/refs/heads/main/examples/systemd/nats.service
 ```
 
 Startup the service
@@ -154,7 +154,7 @@ sed -i "s/ACCOUNT_SIGNING_SEED/$ACCOUNT_SIGNING_KEY/" /home/nats/config.json
 Download the example score server systemd service
 
 ```bash
-sudo curl -o /etc/systemd/system/score.service https://raw.githubusercontent.com/andrew-aiken/score/refs/heads/main/example/systemd/score.service
+sudo curl -o /etc/systemd/system/score.service https://raw.githubusercontent.com/andrew-aiken/score/refs/heads/main/examples/systemd/score.service
 ```
 
 ```bash
@@ -213,7 +213,7 @@ You'll also need to add `--nats-address nats://example:4222` to the example conf
 Download the example agent systemd service
 
 ```bash
-sudo curl -o /etc/systemd/system/agent.service https://raw.githubusercontent.com/andrew-aiken/score/refs/heads/main/example/systemd/agent.service
+sudo curl -o /etc/systemd/system/agent.service https://raw.githubusercontent.com/andrew-aiken/score/refs/heads/main/examples/systemd/agent.service
 ```
 
 ```bash
